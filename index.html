@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Med Newsletter – Status</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; padding: 32px; }
+      .ok { color: #0a7; }
+      .ko { color: #c00; }
+      code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>Med Newsletter – Front</h1>
+    <p>API: <span id="api" class="ko">en test…</span></p>
+    <p><small>Backend: <code id="url"></code></small></p>
+
+    <script>
+      const API_BASE = "https://med-news-back.onrender.com";
+      document.getElementById("url").textContent = API_BASE;
+
+      fetch(`${API_BASE}/health`)
+        .then(async (r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const data = await r.json();
+          document.getElementById("api").textContent = data.status === "ok" ? "OK" : "KO";
+          document.getElementById("api").className = data.status === "ok" ? "ok" : "ko";
+        })
+        .catch((e) => {
+          document.getElementById("api").textContent = "KO (CORS ou réseau)";
+          document.getElementById("api").className = "ko";
+          console.error(e);
+        });
+    </script>
+  </body>
+</html>
